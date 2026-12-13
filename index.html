@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chai Point Cafe – Order online</title>
+<meta name="claude:search" content="Online ordering page for a small cafe or quick-service counter. Customers browse a menu by category, add items to a cart, enter a name and pick takeaway or dine-in, then get a token number. A Kitchen tab shows incoming orders and lets staff move them from new to preparing to ready. Similar to a cafe order kiosk or a simple POS ordering app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F6F8F5;--surface:#fff;--ink:#1B2A27;--muted:#5E6F6B;--line:#DCE4E0;--brand:#14403A;--on-brand:#fff;--accent:#F2B01E;--on-accent:#2A1E00;--ok:#1F7A4D;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1917;--surface:#17241F;--ink:#E8F0ED;--muted:#9DB0AA;--line:#2A3B36;--brand:#F2B01E;--on-brand:#2A1E00;--accent:#F2B01E;--on-accent:#2A1E00;--ok:#5CCB93;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1917;--surface:#17241F;--ink:#E8F0ED;--muted:#9DB0AA;--line:#2A3B36;--brand:#F2B01E;--on-brand:#2A1E00;--accent:#F2B01E;--on-accent:#2A1E00;--ok:#5CCB93;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px}
+.top h1{font-size:1.5rem;font-weight:800}
+.top small{color:var(--muted)}
+.tabs{display:flex;gap:6px;padding-bottom:10px}
+.tab{padding:7px 16px;border-radius:99px;font-weight:700;color:var(--muted);border:1px solid var(--line)}
+.tab[aria-selected=true]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.tab .n{background:var(--accent);color:var(--on-accent);border-radius:99px;padding:0 7px;margin-left:6px;font-size:.8rem}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px}
+.cat{white-space:nowrap;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:500}
+.cat[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.item h3{font-size:1.05rem}
+.item p{margin:2px 0 6px;color:var(--muted);font-size:.9rem}
+.price{font-weight:700}
+.add{background:var(--brand);color:var(--on-brand);border-radius:10px;padding:9px 18px;font-weight:700;min-width:84px}
+.step{display:flex;align-items:center;border-radius:10px;background:var(--brand);color:var(--on-brand);font-weight:700}
+.step button{padding:9px 14px;font-size:1.1rem;line-height:1}
+.step span{min-width:22px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.bar button{display:flex;justify-content:space-between;width:100%;max-width:720px;margin:0 auto;background:var(--accent);color:var(--on-accent);padding:14px 18px;border-radius:14px;font-weight:700}
+.shade{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:720px;max-height:92%;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .step{flex:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.cta{width:100%;margin-top:18px;background:var(--accent);color:var(--on-accent);padding:15px;border-radius:14px;font-weight:700;font-size:1.05rem}
+.err{color:#C0392B;margin:10px 0 0;font-weight:500}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;padding-top:12px}
+.done{text-align:center;padding:48px 8px}
+.token{font:800 4.5rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--brand);margin:10px 0}
+.ghost{margin-top:18px;padding:12px 22px;border-radius:12px;border:1px solid var(--line);font-weight:700}
+.ord{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:14px;margin-top:12px}
+.ord.preparing{border-left-color:var(--brand)}.ord.ready{border-left-color:var(--ok)}
+.ord h3{display:flex;justify-content:space-between}
+.ord ul{margin:8px 0;padding-left:18px}
+.ord .meta{color:var(--muted);font-size:.9rem}
+.empty{text-align:center;color:var(--muted);padding:56px 12px}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}.qc{background:#fff;color:#000;border-radius:12px;padding:12px;text-align:center;font-weight:700}.qc>div{display:flex;justify-content:center;margin-bottom:6px}
+.wa{display:block;margin:16px auto 0;max-width:320px;background:#25D366;color:#06210f;padding:14px;border-radius:14px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div><h1>Chai Point Cafe</h1><small>Order here, pick up at the counter</small></div></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<div id="layer"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const MENU=[
+{id:1,c:'Chai & coffee',n:'Masala chai',d:'Ginger, cardamom, strong tea',p:30},
+{id:2,c:'Chai & coffee',n:'Kulhad chai',d:'Served in a clay cup',p:40},
+{id:3,c:'Chai & coffee',n:'Filter coffee',d:'South Indian style, frothy',p:50},
+{id:4,c:'Chai & coffee',n:'Cappuccino',d:'Double shot, steamed milk',p:110},
+{id:5,c:'Snacks',n:'Bun maska',d:'Soft bun, white butter',p:45},
+{id:6,c:'Snacks',n:'Veg samosa (2)',d:'With green chutney',p:40},
+{id:7,c:'Snacks',n:'Masala fries',d:'Peri-peri or chaat masala',p:90},
+{id:8,c:'Sandwiches',n:'Veg grilled sandwich',d:'Cheese, tomato, cucumber, mint',p:99},
+{id:9,c:'Sandwiches',n:'Paneer tikka sandwich',d:'Smoky paneer, onion, capsicum',p:139},
+{id:10,c:'Sandwiches',n:'Egg bhurji toast',d:'Two eggs, green chilli, butter toast',p:89},
+{id:11,c:'Cold drinks',n:'Cold coffee',d:'With a scoop of ice cream',p:120},
+{id:12,c:'Cold drinks',n:'Fresh lime soda',d:'Sweet, salted or mixed',p:60},
+{id:13,c:'Cold drinks',n:'Mango shake',d:'Thick, no added water',p:110}];
+const CATS=[...new Set(MENU.map(m=>m.c))];
+const S={tab:'menu',cat:CATS[0],cart:{},orders:[],token:101,open:false,done:null,name:'',type:'Takeaway',table:'',err:'',tbl:'',phone:'917651819585',base:'https://claude.ai/artifact/GS4JZibizAbRKrMQrJ4Svn',ntab:10};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'₹'+n;
+const lines=()=>MENU.filter(m=>S.cart[m.id]).map(m=>({...m,q:S.cart[m.id]}));
+const count=()=>lines().reduce((a,l)=>a+l.q,0);
+const total=()=>lines().reduce((a,l)=>a+l.q*l.p,0);
+function chg(id,d){S.cart[id]=Math.max(0,(S.cart[id]||0)+d);if(!S.cart[id])delete S.cart[id];draw()}
+const stepper=m=>S.cart[m.id]?`<div class="step"><button onclick="chg(${m.id},-1)" aria-label="Remove one ${esc(m.n)}">−</button><span>${S.cart[m.id]}</span><button onclick="chg(${m.id},1)" aria-label="Add one ${esc(m.n)}">+</button></div>`:`<button class="add" onclick="chg(${m.id},1)">Add</button>`;
+function draw(){
+const live=S.orders.filter(o=>o.s!=='done').length;
+document.getElementById('tabs').innerHTML=
+`<button class="tab" role="tab" aria-selected="${S.tab==='menu'}" onclick="S.tab='menu';S.done=null;draw()">Menu</button>`+
+`<button class="tab" role="tab" aria-selected="${S.tab==='kitchen'}" onclick="S.tab='kitchen';draw()">Kitchen${live?`<span class="n">${live}</span>`:''}</button>`+
+`<button class="tab" role="tab" aria-selected="${S.tab==='setup'}" onclick="S.tab='setup';draw()">Table QR</button>`;
+document.getElementById('tabs').style.display=S.tbl?'none':'';
+const app=document.getElementById('app');
+if(S.tab==='setup')app.innerHTML=setup();
+else if(S.tab==='kitchen')app.innerHTML=kitchen();
+else if(S.done)app.innerHTML=`<div class="done"><h2>Order placed</h2><div class="token">#${S.done.t}</div><p>Thanks, ${esc(S.done.name)}. We’ll call this token when your order is ready.</p><p class="price">${rs(S.done.sum)} · pay at the counter</p><a class="wa" href="${S.done.wa}" target="_blank" rel="noopener">Send order on WhatsApp</a><p class="meta" style="color:var(--muted)">Tap Send in WhatsApp so the kitchen gets your order.</p><button class="ghost" onclick="S.done=null;draw()">Order something else</button></div>`;
+else app.innerHTML=(S.tbl?`<p class="price" style="margin:14px 0 0">You’re ordering from table ${S.tbl}</p>`:'')+`<div class="cats">${CATS.map(c=>`<button class="cat" aria-pressed="${c===S.cat}" onclick="S.cat='${c.replace(/'/g,"\\'")}';draw()">${c}</button>`).join('')}</div>`+
+MENU.filter(m=>m.c===S.cat).map(m=>`<div class="item"><div><h3>${m.n}</h3><p>${m.d}</p><span class="price">${rs(m.p)}</span></div>${stepper(m)}</div>`).join('');
+const bar=S.tab==='menu'&&!S.done&&count()>0;
+document.getElementById('layer').innerHTML=(bar?`<div class="bar"><button onclick="S.open=true;S.err='';draw()"><span>View cart · ${count()} item${count()>1?'s':''}</span><span>${rs(total())}</span></button></div>`:'')+(S.open&&count()?sheet():'');
+if(S.open&&!count()){S.open=false;draw()}
+document.body.style.paddingBottom=bar?'90px':'24px';
+}
+function sheet(){return `<div class="shade" onclick="if(event.target===this){S.open=false;draw()}"><div class="sheet" role="dialog" aria-label="Your cart"><h2>Your order</h2>`+
+lines().map(l=>`<div class="row"><div><strong>${l.n}</strong><br><span class="meta" style="color:var(--muted)">${rs(l.p)} each</span></div>${stepper(l)}</div>`).join('')+
+`<div class="total"><span>Total</span><span>${rs(total())}</span></div>
+<label for="nm">Name for the order</label><input id="nm" type="text" maxlength="30" value="${esc(S.name)}" oninput="S.name=this.value" autocomplete="given-name">
+${S.tbl?`<p class="meta" style="color:var(--muted)">Table ${S.tbl} · we’ll bring it to you</p>`:'<label>How will you have it?</label>'}<div class="seg"${S.tbl?' style="display:none"':''}><button aria-pressed="${S.type==='Takeaway'}" onclick="S.type='Takeaway';draw()">Takeaway</button><button aria-pressed="${S.type==='Dine-in'}" onclick="S.type='Dine-in';draw()">Dine-in</button></div>`+
+(S.type==='Dine-in'&&!S.tbl?`<label for="tb">Table number</label><input id="tb" type="number" min="1" max="50" value="${esc(S.table)}" oninput="S.table=this.value">`:'')+
+(S.err?`<p class="err">${S.err}</p>`:'')+
+`<button class="cta" onclick="place()">Place order · ${rs(total())}</button><button class="ghost" style="width:100%" onclick="S.open=false;draw()">Keep browsing</button></div></div>`}
+function place(){
+const nm=S.name.trim();
+if(!nm){S.err='Enter a name so we can call your order.';draw();return}
+if(S.type==='Dine-in'&&!String(S.table).trim()){S.err='Enter your table number.';draw();return}
+const o={t:S.token++,name:nm,type:S.type==='Dine-in'?'Dine-in, table '+S.table:'Takeaway',items:lines(),sum:total(),s:'new',at:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};
+o.wa='https://wa.me/'+S.phone+'?text='+encodeURIComponent(msg(o));try{window.open(o.wa,'_blank','noopener')}catch(e){}S.orders.unshift(o);S.done=o;S.cart={};S.open=false;S.err='';draw()}
+const NEXT={new:['Start preparing','preparing'],preparing:['Mark ready','ready'],ready:['Handed over','done']};
+function adv(t){const o=S.orders.find(x=>x.t===t);o.s=NEXT[o.s][1];draw()}
+function kitchen(){
+const L=S.orders.filter(o=>o.s!=='done');
+if(!L.length)return `<div class="empty"><h2>No orders in the queue</h2><p>New orders show up here as soon as a customer places them.</p></div>`;
+return L.map(o=>`<div class="ord ${o.s}"><h3><span>#${o.t} · ${esc(o.name)}</span><span>${rs(o.sum)}</span></h3><div class="meta">${esc(o.type)} · ${o.at} · ${o.s==='new'?'New':o.s==='preparing'?'Preparing':'Ready'}</div><ul>${o.items.map(i=>`<li>${i.q} × ${i.n}</li>`).join('')}</ul><button class="add" style="width:100%" onclick="adv(${o.t})">${NEXT[o.s][0]}</button></div>`).join('')}
+const msg=o=>`New order #${o.t}\n${o.type}\nName: ${o.name}\n\n`+o.items.map(i=>`${i.q} x ${i.n} - ${rs(i.p*i.q)}`).join('\n')+`\n\nTotal: ${rs(o.sum)}`;
+function route(){const m=/^#table-(\d{1,3})$/.exec(location.hash);if(m){S.tbl=m[1];S.table=m[1];S.type='Dine-in';S.tab='menu'}draw()}
+function setup(){setTimeout(genQR,0);return `<div class="ord" style="border-left-color:var(--brand)"><h3>Table QR codes</h3><label for="bu">Menu page link</label><input id="bu" type="text" value="${esc(S.base)}" oninput="S.base=this.value;genQR()"><label for="nt">Number of tables</label><input id="nt" type="number" min="1" max="60" value="${S.ntab}" oninput="S.ntab=Math.min(60,Math.max(1,+this.value||1));genQR()"><input id="ph" type="hidden" value="${esc(S.phone)}" oninput="S.phone=this.value.replace(/\\D/g,'')"></div><div id="qrs" class="qrs"></div>`}
+function genQR(){const g=document.getElementById('qrs');if(!g)return;g.innerHTML='';const b=S.base.split('#')[0];for(let i=1;i<=S.ntab;i++){const c=document.createElement('div');c.className='qc';const q=document.createElement('div');c.appendChild(q);c.appendChild(document.createTextNode('Table '+i));g.appendChild(c);try{new QRCode(q,{text:b+'#table-'+i,width:150,height:150})}catch(e){q.textContent='QR failed'}}}
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
