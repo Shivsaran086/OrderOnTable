@@ -89,7 +89,7 @@ const MENU=[
 {id:12,c:'Cold drinks',n:'Fresh lime soda',d:'Sweet, salted or mixed',p:60},
 {id:13,c:'Cold drinks',n:'Mango shake',d:'Thick, no added water',p:110}];
 const CATS=[...new Set(MENU.map(m=>m.c))];
-const S={tab:'menu',cat:CATS[0],cart:{},orders:[],token:101,open:false,done:null,name:'',type:'Takeaway',table:'',err:'',tbl:'',phone:'917651819585',base:'https://claude.ai/artifact/GS4JZibizAbRKrMQrJ4Svn',ntab:10};
+const S={tab:'menu',cat:CATS[0],cart:{},orders:[],token:1,open:false,done:null,name:'',type:'Takeaway',table:'',err:'',tbl:'',phone:'917651819585',base:'https://shivsaran086.github.io/OrderOnTable/',ntab:10};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'₹'+n;
 const lines=()=>MENU.filter(m=>S.cart[m.id]).map(m=>({...m,q:S.cart[m.id]}));
